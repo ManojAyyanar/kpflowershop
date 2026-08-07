@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>KP Flower Shop - Admin Dashboard</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+</head>
+<body id="admin-body" style="background: var(--bg-light); padding: 1.5rem; display: none;">
+
+    <div style="max-width: 1200px; margin: 0 auto;">
+        <!-- Top Nav -->
+        <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 2rem; background: white; padding: 1rem; border-radius: 12px; box-shadow: var(--shadow);">
+            <h2><i class="fa-solid fa-user-shield" style="color: var(--primary);"></i> Admin Dashboard</h2>
+             <header style="display:flex; justify-content:space-between; align-items:center; padding:1rem; background:#fff; box-shadow:0 2px 4px rgba(0,0,0,0.05); margin-bottom:1.5rem;">
+    <div style="display:flex; align-items:center; gap:10px;">
+        <i class="fa-solid fa-user-shield" style="font-size:1.5rem; color:#15803d;"></i>
+        <h2 style="font-size:1.2rem; margin:0; color:#111827;">Admin Dashboard</h2>
+    </div>
+    <!-- Clean Single Home / Exit Icon Button -->
+    <a href="index.html" title="Back to Store / Exit" style="background:#ef4444; color:white; width:40px; height:40px; border-radius:50%; display:flex; align-items:center; justify-content:center; text-decoration:none; box-shadow:0 2px 6px rgba(239,68,68,0.3);">
+        <i class="fa-solid fa-house" style="font-size:1rem;"></i>
+    </a>
+</header>
+
+        </div>
+
+        <!-- Add/Edit Product Form Section -->
+        <div style="background: white; padding: 1.5rem; border-radius: var(--radius); box-shadow: var(--shadow); margin-bottom: 2rem;">
+            <h3 id="form-title" style="margin-bottom: 1rem; font-size: 1.15rem;">Add New Product to Current Stock</h3>
+            <form id="product-form" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 1rem;">
+                <input type="hidden" id="edit-product-id">
+                <input type="text" id="prod-name" placeholder="Product Name" required style="padding: 0.75rem; border: 1px solid #cbd5e1; border-radius: 8px; outline: none;">
+                <input type="number" id="prod-price" placeholder="Price (₹)" step="0.01" required style="padding: 0.75rem; border: 1px solid #cbd5e1; border-radius: 8px; outline: none;">
+                <select id="prod-category" style="padding: 0.75rem; border: 1px solid #cbd5e1; border-radius: 8px; outline: none; background: white;">
+                    <option value="Fresh Flowers">Fresh Flowers</option>
+                    <option value="Daily Garlands">Daily Garlands</option>
+                    <option value="Wedding Garlands">Wedding Garlands (Pre-Booking)</option>
+                    <option value="Temple Flowers">Temple Flowers</option>
+                    <option value="Bouquets">Bouquets</option>
+                </select>
+                <input type="number" id="prod-stock" placeholder="Stock Quantity" required style="padding: 0.75rem; border: 1px solid #cbd5e1; border-radius: 8px; outline: none;">
+                <input type="file" id="prod-image" accept="image/jpeg, image/png, image/webp" style="padding: 0.4rem;">
+                <button type="submit" id="save-btn" class="btn-primary" style="grid-column: span 1; cursor: pointer;">Save Product</button>
+            </form>
+        </div>
+
+        <!-- Manage Stock Table -->
+        <div style="background: white; padding: 1.5rem; border-radius: var(--radius); box-shadow: var(--shadow); margin-bottom: 2rem;">
+            <h3>Current Stock Management</h3>
+            <div style="overflow-x: auto; margin-top: 1rem;">
+                <table style="width: 100%; border-collapse: collapse; text-align: left;">
+                    <thead>
+                        <tr style="background: #f1f5f9; border-bottom: 2px solid #e2e8f0; font-size: 0.85rem;">
+                            <th style="padding: 10px;">Image</th>
+                            <th style="padding: 10px;">Name</th>
+                            <th style="padding: 10px;">Category</th>
+                            <th style="padding: 10px;">Price</th>
+                            <th style="padding: 10px;">Stock</th>
+                            <th style="padding: 10px;">Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody id="admin-product-table">
+                        <!-- Populated dynamically via JS -->
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+        <!-- Orders Management Section -->
+        <div style="background: white; padding: 1.5rem; border-radius: var(--radius); box-shadow: var(--shadow);">
+            <h3>Customer Orders</h3>
+            <div style="overflow-x: auto; margin-top: 1rem;">
+                <table style="width: 100%; border-collapse: collapse; text-align: left;">
+                    <thead>
+                        <tr style="background: #f1f5f9; border-bottom: 2px solid #e2e8f0; font-size: 0.85rem;">
+                            <th style="padding: 10px;">Order ID</th>
+                            <th style="padding: 10px;">Customer Name</th>
+                            <th style="padding: 10px;">Phone</th>
+                            <th style="padding: 10px;">Total</th>
+                            <th style="padding: 10px;">Status</th>
+                        </tr>
+                    </thead>
+                    <tbody id="admin-orders-table">
+                        <!-- Populated dynamically via JS -->
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+
+    <!-- Script connection to firebase logic -->
+    <script type="module" src="admin.js"></script>
+</body>
+</html>
+

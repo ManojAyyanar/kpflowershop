@@ -1,0 +1,392 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>KP Flower Shop - Uthamapalayam</title>
+    <!-- FontAwesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <!-- Google Fonts (Inter for Blinkit-like clean look) -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <!-- Toast Notification Container -->
+    <div id="toast-container"></div>
+
+    <!-- 1. Sticky Header -->
+    <header class="sticky-header">
+        <div class="nav-container">
+            <div class="logo-box" onclick="switchView('store')">
+                <img src="images/logo.png" alt="KP Flower Shop Logo" class="brand-logo">
+                <div class="store-details">
+                    <h1 class="store-title">KP Flower Shop</h1>
+                    <p class="store-location"><i class="fa-solid fa-location-dot"></i> Uthamapalayam, Theni</p>
+                </div>
+            </div>
+            <div class="nav-actions">
+                <button onclick="toggleCartModal()" class="icon-btn" title="Cart">
+                    <i class="fa-solid fa-cart-shopping"></i>
+                    <span id="cart-badge" class="cart-badge" style="display:none;">0</span>
+                </button>
+                <button onclick="openAuthModal()" class="icon-btn" title="Profile">
+                    <i class="fa-solid fa-user"></i>
+                </button>
+            </div>
+        </div>
+        
+        <!-- 6. Sticky Search Bar -->
+        <div class="sticky-search-bar">
+            <div class="search-input-wrapper">
+                <i class="fa-solid fa-magnifying-glass search-icon"></i>
+                <input type="text" id="search-input" placeholder="Search for fresh flowers, garlands, roses..." oninput="filterProducts()">
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Store View -->
+    <main id="store-view" class="main-content">
+        <!-- 2. Hero Banner Slider (Expanded Size & Full Width) -->
+        <section class="hero-slider-section" style="padding: 0 12px; margin-bottom: 15px;">
+            <div class="hero-slider" id="hero-slider" style="position: relative; width: 100%; height: 210px; border-radius: 14px; overflow: hidden; box-shadow: 0 6px 16px rgba(0,0,0,0.12); background: #111;">
+                
+                <!-- Slide 1 -->
+                <img src="images/b1.png" alt="Fresh Flowers" class="slide" onclick="scrollToStock()" style="position: absolute; top: 0; left: 0; width: 100%; height: 100%; object-fit: cover; opacity: 1; transition: opacity 0.5s ease-in-out; cursor: pointer;">
+
+                <!-- Slide 2 -->
+                <img src="images/b2.png" alt="Wedding Garlands" class="slide" onclick="openGarlandModal()" style="position: absolute; top: 0; left: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0; transition: opacity 0.5s ease-in-out; cursor: pointer;">
+
+                <!-- Slide 3 -->
+                <img src="images/b3.png" alt="Festival Collections" class="slide" onclick="scrollToStock()" style="position: absolute; top: 0; left: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0; transition: opacity 0.5s ease-in-out; cursor: pointer;">
+                
+                                <!-- Slide 4-->
+                <img src="images/b4.png" alt="Fresh Flowers" class="slide" onclick="scrollToStock()" style="position: absolute; top: 0; left: 0; width: 100%; height: 100%; object-fit: cover; opacity: 1; transition: opacity 0.5s ease-in-out; cursor: pointer;">
+
+
+            </div>
+            
+            <!-- Dots -->
+            <div class="slider-dots" id="slider-dots" style="text-align: center; margin-top: 8px;">
+                <span class="dot active" onclick="currentSlide(0)" style="display: inline-block; width: 20px; height: 7px; margin: 0 3px; background: #15803d; border-radius: 4px; cursor: pointer; transition: 0.3s;"></span>
+                <span class="dot" onclick="currentSlide(1)" style="display: inline-block; width: 7px; height: 7px; margin: 0 3px; background: #cbd5e1; border-radius: 50%; cursor: pointer; transition: 0.3s;"></span>
+                <span class="dot" onclick="currentSlide(2)" style="display: inline-block; width: 7px; height: 7px; margin: 0 3px; background: #cbd5e1; border-radius: 50%; cursor: pointer; transition: 0.3s;"></span>
+            </div>
+        </section>
+
+
+
+        <!-- 4. Categories Quick Scroll -->
+        <section class="categories-section">
+            <div class="category-scroll">
+                <div class="cat-pill active" onclick="filterByCategory('All')"><i class="fa-solid fa-store"></i> All</div>
+                <div class="cat-pill" onclick="filterByCategory('Fresh Flowers')"><i class="fa-solid fa-seedling"></i> Fresh Flowers</div>
+                <div class="cat-pill" onclick="filterByCategory('Daily Garlands')"><i class="fa-solid fa-ring"></i> Garlands</div>
+                <div class="cat-pill" onclick="filterByCategory('Wedding Garlands')"><i class="fa-solid fa-heart"></i> Wedding</div>
+                <div class="cat-pill" onclick="filterByCategory('Temple Flowers')"><i class="fa-solid fa-om"></i> Temple</div>
+                <div class="cat-pill" onclick="filterByCategory('Bouquets')"><i class="fa-solid fa-gift"></i> Bouquets</div>
+            </div>
+        </section>
+
+        <!-- 3. Current Stock (Highest Priority Section) -->
+        <section id="current-stock-section" class="products-section">
+            <div class="section-header">
+                <div>
+                    <h2>Available Today</h2>
+                    <p class="section-subtitle">Real-time stock from Uthamapalayam shop</p>
+                </div>
+                <div class="sort-wrapper">
+                    <select id="sort-select" onchange="sortProducts()">
+                        <option value="default">Sort By</option>
+                        <option value="low-high">Price: Low to High</option>
+                        <option value="high-low">Price: High to Low</option>
+                    </select>
+                </div>
+            </div>
+
+            <!-- Product Grid -->
+            <div id="product-grid" class="product-grid">
+                <!-- Dynamically populated via script.js -->
+            </div>
+        </section>
+
+        <!-- 7. Wedding Garland Special Booking Banner -->
+        <section class="wedding-booking-banner" id="garland-anchor">
+            <div class="banner-content">
+                <h3>Custom Wedding Garlands</h3>
+                <p>Order special rose, jasmine or mixed wedding garlands with customized design options.</p>
+                <button onclick="openGarlandModal()" class="btn-gold">Pre-Book Garland</button>
+            </div>
+        </section>
+    </main>
+    <!-- Royal Social Connect Section -->
+<section class="social-connect" style="text-align: center; padding: 25px 15px; background: #fff; margin-top: 20px; border-top: 1px solid #f3f4f6;">
+    <h3 style="color: #111827; font-size: 1.1rem; margin-bottom: 15px; font-weight: 700; letter-spacing: 0.5px;">Follow Us for Daily Updates</h3>
+    <div class="social-icons" style="display: flex; justify-content: center; gap: 20px;">
+        
+        <a href="https://www.instagram.com/kppalraj_flowershop?igsh=cmUzNjR3dXA1YnY0" target="_blank" style="color: #E1306C; font-size: 1.8rem;" title="Instagram">
+            <i class="fa-brands fa-instagram"></i>
+        </a>
+        
+        <a href="https://www.facebook.com/profile.php?id=100093684452505&mibextid=rS40aB7S9Ucbxw6v" target="_blank" style="color: #1877F2; font-size: 1.8rem;" title="Facebook">
+            <i class="fa-brands fa-facebook"></i>
+        </a>
+        
+        <a href="https://www.linkedin.com/in/kp-palraj-394012400?utm_source=share_via&utm_content=profile&utm_medium=member_android" target="_blank" style="color: #0A66C2; font-size: 1.8rem;" title="LinkedIn">
+            <i class="fa-brands fa-linkedin"></i>
+        </a>
+        
+        <a href="https://youtube.com/@kpflowersshop?si=s4VjQBZbAVv-DAxX" target="_blank" style="color: #FF0000; font-size: 1.8rem;" title="YouTube">
+            <i class="fa-brands fa-youtube"></i>
+        </a>
+        
+    </div>
+    <p style="font-size: 0.75rem; color: #6b7280; margin-top: 15px;">© 2026 KP Flower Shop. Crafted for Royalty.</p>
+</section>
+
+
+    <!-- Admin/Dashboard View (Initially Hidden) -->
+    <div id="dashboard-view" class="hidden main-content" style="padding: 1.5rem;">
+        <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:1.5rem;">
+            <h2>Admin Dashboard</h2>
+            <button onclick="handleLogout()" class="btn-primary" style="background:#ef4444;">Logout</button>
+        </div>
+        <div class="metrics-grid">
+            <div class="metric-card">
+                <h3>Today's Sales</h3>
+                <p id="metric-todays-sales">₹0</p>
+            </div>
+            <div class="metric-card">
+                <h3>Monthly Sales</h3>
+                <p id="metric-monthly-sales">₹0</p>
+            </div>
+            <div class="metric-card">
+                <h3>Total Orders</h3>
+                <p id="metric-total-orders">0</p>
+            </div>
+            <div class="metric-card">
+                <h3>Low Stock Items</h3>
+                <p id="metric-low-stock">0</p>
+            </div>
+        </div>
+        <div style="margin-top: 2rem;">
+            <h3>Manage Orders</h3>
+            <div style="overflow-x:auto; margin-top:1rem;">
+                <table style="width:100%; border-collapse:collapse; background:#fff; border-radius:8px; overflow:hidden;">
+                    <thead>
+                        <tr style="background:#f3f4f6; text-align:left; font-size:0.85rem;">
+                            <th style="padding:10px;">Order ID</th>
+                            <th style="padding:10px;">Customer</th>
+                            <th style="padding:10px;">Items</th>
+                            <th style="padding:10px;">Total</th>
+                            <th style="padding:10px;">Status</th>
+                            <th style="padding:10px;">Action</th>
+                        </tr>
+                    </thead>
+                    <tbody id="admin-orders-table-body"></tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+
+    <!-- 10. Floating WhatsApp Button -->
+    <a href="https://wa.me/917092142022?text=Hello%20KP%20Flower%20Shop,%20I%20need%20help%20with%20an%20order." target="_blank" class="whatsapp-float" title="Chat with Us">
+        <i class="fa-brands fa-whatsapp"></i>
+        <span class="wa-tooltip">Need Help? Chat with Us</span>
+    </a>
+
+    <!-- 11. Bottom Navigation Bar (Mobile App Feel) -->
+    <nav class="bottom-nav">
+        <a href="#" onclick="switchView('store')" class="nav-item active">
+            <i class="fa-solid fa-house"></i>
+            <span>Home</span>
+        </a>
+        <a href="#current-stock-section" class="nav-item">
+            <i class="fa-solid fa-layer-group"></i>
+            <span>Categories</span>
+        </a>
+        <a href="#" onclick="toggleCartModal()" class="nav-item">
+            <i class="fa-solid fa-cart-shopping"></i>
+            <span>Cart</span>
+        </a>
+        <a href="#" onclick="openAuthModal()" class="nav-item">
+            <i class="fa-solid fa-user-shield"></i>
+            <span>Profile</span>
+        </a>
+    </nav>
+
+    <!-- Shopping Cart Modal Drawer -->
+    <div id="cart-modal" class="cart-modal-overlay">
+        <div class="cart-drawer">
+            <div class="cart-header">
+                <h3>Your Shopping Cart</h3>
+                <button onclick="toggleCartModal()" class="close-btn">&times;</button>
+            </div>
+            <div id="cart-items" class="cart-items-container">
+                <!-- Cart items loaded dynamically -->
+            </div>
+                        <div class="cart-footer">
+                <div class="checkout-form">
+                    <input type="text" id="chk-name" placeholder="Your Name" required style="width:100%; padding:0.6rem; border:1px solid #d1d5db; border-radius:6px; margin-bottom:8px;" oninput="validateCheckoutForm()">
+                    
+                    <input type="tel" id="chk-phone" placeholder="Phone Number (10 digits)" maxlength="10" required style="width:100%; padding:0.6rem; border:1px solid #d1d5db; border-radius:6px; margin-bottom:8px;" oninput="validateCheckoutForm()">
+                    
+                    <!-- Delivery Type Selection -->
+                    <div style="margin-bottom: 8px;">
+                        <label style="font-size: 0.85rem; color: #4b5563; font-weight: 600; display: block; margin-bottom: 4px;">Delivery Type:</label>
+                        <select id="chk-delivery-type" onchange="toggleDeliveryAddress()" style="width:100%; padding:0.6rem; border:1px solid #d1d5db; border-radius:6px; background:#fff;">
+                            <option value="Door Delivery">🏠 Door Delivery</option>
+                            <option value="Shop Pickup">🏪 Shop Pickup</option>
+                        </select>
+                    </div>
+
+                    <!-- Address Field (Toggled dynamically) -->
+                    <div id="address-container">
+                        <textarea id="chk-address" placeholder="Delivery Address" style="width:100%; padding:0.6rem; border:1px solid #d1d5db; border-radius:6px; margin-bottom:8px; resize:none; height:60px;" oninput="validateCheckoutForm()"></textarea>
+                    </div>
+
+                    <input type="text" id="chk-notes" placeholder="Notes (Optional, e.g., Deliver before 6 PM)" style="width:100%; padding:0.6rem; border:1px solid #d1d5db; border-radius:6px; margin-bottom:8px;">
+                </div>
+                
+                <div class="cart-total-row" style="display:flex; justify-content:space-between; margin-bottom:10px; font-weight:bold;">
+                    <span>Total Amount:</span>
+                    <span id="cart-total">₹0</span>
+                </div>
+                
+                <!-- Place Order Button (Disabled by default until validation passes) -->
+                <button id="place-order-btn" onclick="checkoutWithWhatsApp()" disabled class="btn-checkout" style="width:100%; padding:0.75rem; background:#9ca3af; color:white; border:none; border-radius:6px; font-weight:bold; cursor:not-allowed;"><i class="fa-brands fa-whatsapp"></i> Place Order via WhatsApp</button>
+            </div>
+
+        </div>
+    </div>
+
+    <!-- Auth / Admin Login Modal -->
+    <div id="auth-modal" class="auth-modal-overlay">
+        <div class="auth-card">
+            <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:1rem;">
+                <h3>Staff / Admin Login</h3>
+                <button onclick="closeAuthModal()" class="close-btn">&times;</button>
+            </div>
+            <form onsubmit="handleStaffLogin(event)">
+                <div style="margin-bottom:1rem;">
+                    <label style="font-size:0.85rem; color:#4b5563;">Email Address</label>
+                    <input type="email" id="login-email" required style="width:100%; padding:0.6rem; border:1px solid #d1d5db; border-radius:6px; margin-top:4px;">
+                </div>
+                <div style="margin-bottom:1.2rem;">
+                    <label style="font-size:0.85rem; color:#4b5563;">Password</label>
+                    <input type="password" id="login-password" required style="width:100%; padding:0.6rem; border:1px solid #d1d5db; border-radius:6px; margin-top:4px;">
+                </div>
+                <button type="submit" class="btn-primary" style="width:100%; padding:0.75rem;">Login to Dashboard</button>
+            </form>
+        </div>
+    </div>
+   <!-- Custom Wedding Garland Pre-Book Modal -->
+<div id="garland-modal" class="auth-modal-overlay" style="display:none; position:fixed; top:0; left:0; width:100%; height:100%; background:rgba(0,0,0,0.5); z-index:4000; align-items:center; justify-content:center;">
+    <div class="auth-card" style="background:#fff; width:90%; max-width:450px; padding:20px; border-radius:12px; max-height:90vh; overflow-y:auto; position:relative;">
+        <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:1rem;">
+            <h3 style="margin:0; font-size:1.1rem; color:#111827;">Pre-Book Wedding Garland</h3>
+            <button onclick="closeGarlandModal()" class="close-btn" style="background:none; border:none; font-size:1.5rem; cursor:pointer;">&times;</button>
+        </div>
+        <form id="garland-form" onsubmit="submitGarlandOrder(event)">
+            <div style="margin-bottom:10px;">
+                <label style="font-size:0.8rem; color:#4b5563; font-weight:600;">Customer Name *</label>
+                <input type="text" id="g-name" required style="width:100%; padding:0.5rem; border:1px solid #d1d5db; border-radius:6px; margin-top:4px;">
+            </div>
+            <div style="margin-bottom:10px;">
+                <label style="font-size:0.8rem; color:#4b5563; font-weight:600;">Phone Number (10 digits) *</label>
+                <input type="tel" id="g-phone" maxlength="10" required style="width:100%; padding:0.5rem; border:1px solid #d1d5db; border-radius:6px; margin-top:4px;">
+            </div>
+            <div style="margin-bottom:10px;">
+                <label style="font-size:0.8rem; color:#4b5563; font-weight:600;">Garland Type *</label>
+                <input type="text" id="g-type" placeholder="e.g., Rose & Jasmine Special" required style="width:100%; padding:0.5rem; border:1px solid #d1d5db; border-radius:6px; margin-top:4px;">
+            </div>
+            <div style="display:flex; gap:10px; margin-bottom:10px;">
+                <div style="flex:1;">
+                    <label style="font-size:0.8rem; color:#4b5563; font-weight:600;">Wedding Date *</label>
+                    <input type="date" id="g-date" required style="width:100%; padding:0.5rem; border:1px solid #d1d5db; border-radius:6px; margin-top:4px;">
+                </div>
+                <div style="flex:1;">
+                    <label style="font-size:0.8rem; color:#4b5563; font-weight:600;">Required Time *</label>
+                    <input type="time" id="g-time" required style="width:100%; padding:0.5rem; border:1px solid #d1d5db; border-radius:6px; margin-top:4px;">
+                </div>
+            </div>
+            <div style="margin-bottom:10px;">
+                <label style="font-size:0.8rem; color:#4b5563; font-weight:600;">Delivery Type *</label>
+                <select id="g-delivery-type" onchange="toggleGarlandAddress()" style="width:100%; padding:0.5rem; border:1px solid #d1d5db; border-radius:6px; margin-top:4px; background:#fff;">
+                    <option value="Door Delivery">🏠 Door Delivery</option>
+                    <option value="Shop Pickup">🏪 Shop Pickup</option>
+                </select>
+            </div>
+            <div id="g-address-box" style="margin-bottom:10px;">
+                <label style="font-size:0.8rem; color:#4b5563; font-weight:600;">Delivery Address *</label>
+                <textarea id="g-address" placeholder="Enter full address" style="width:100%; padding:0.5rem; border:1px solid #d1d5db; border-radius:6px; margin-top:4px; height:50px; resize:none;"></textarea>
+            </div>
+            
+            <!-- Direct Photo Upload Input -->
+            <div style="margin-bottom:10px;">
+                <label style="font-size:0.8rem; color:#4b5563; font-weight:600;">Upload Reference Garland Photo (Optional)</label>
+                <input type="file" id="g-photo-file" accept="image/jpeg, image/png, image/webp" style="width:100%; padding:0.4rem; border:1px solid #d1d5db; border-radius:6px; margin-top:4px; background:#f9fafb; font-size:0.85rem;">
+            </div>
+
+            <div style="margin-bottom:10px;">
+                <label style="font-size:0.8rem; color:#4b5563; font-weight:600;">Custom Design Requirements</label>
+                <textarea id="g-custom" placeholder="Any specific flower combo or size?" style="width:100%; padding:0.5rem; border:1px solid #d1d5db; border-radius:6px; margin-top:4px; height:50px; resize:none;"></textarea>
+            </div>
+            <div style="margin-bottom:15px;">
+                <label style="font-size:0.8rem; color:#4b5563; font-weight:600;">Additional Notes</label>
+                <input type="text" id="g-notes" placeholder="Any instructions" style="width:100%; padding:0.5rem; border:1px solid #d1d5db; border-radius:6px; margin-top:4px;">
+            </div>
+            <button type="submit" id="g-submit-btn" style="width:100%; padding:0.75rem; background:#25D366; color:white; border:none; border-radius:6px; font-weight:bold; cursor:pointer;"><i class="fa-brands fa-whatsapp"></i> Send Booking via WhatsApp</button>
+        </form>
+    </div>
+</div>
+    <!-- External Scripts for Razorpay & jsPDF -->
+    <script src="https://checkout.razorpay.com/v1/checkout.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+    
+    <!-- Replace script import at the bottom of index.html with: -->
+<script type="module" src="script.js"></script>
+
+          <!-- Inline Hero Slider Script Fix -->
+    <script>
+        let currentSlideIndex = 0;
+        const slides = document.querySelectorAll('.hero-slider .slide');
+        const dots = document.querySelectorAll('.slider-dots .dot');
+
+        function showSlide(index) {
+            slides.forEach((slide, i) => {
+                slide.style.opacity = (i === index) ? '1' : '0';
+                slide.style.zIndex = (i === index) ? '2' : '1';
+                if (dots[i]) {
+                    dots[i].style.background = (i === index) ? '#15803d' : '#cbd5e1';
+                    dots[i].style.width = (i === index) ? '20px' : '8px';
+                    dots[i].style.borderRadius = (i === index) ? '4px' : '50%';
+                }
+            });
+        }
+
+        function nextSlide() {
+            currentSlideIndex = (currentSlideIndex + 1) % slides.length;
+            showSlide(currentSlideIndex);
+        }
+
+        function currentSlide(index) {
+            currentSlideIndex = index;
+            showSlide(currentSlideIndex);
+        }
+
+        // Initialize first view
+        showSlide(currentSlideIndex);
+
+        // Auto-scroll every 4 seconds
+        setInterval(nextSlide, 4000);
+
+        function scrollToStock() {
+            document.getElementById('current-stock-section').scrollIntoView({ behavior: 'smooth' });
+        }
+    </script>
+
+</body>
+</html>
+
+
