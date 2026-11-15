@@ -385,7 +385,616 @@
             document.getElementById('current-stock-section').scrollIntoView({ behavior: 'smooth' });
         }
     </script>
+    <!-- =====================================================================
+     KP FLOWER SHOP - PRODUCTION-READY COMPLETE & FIXED CODE (INDEX.HTML)
+     ===================================================================== -->
+<style>
+  /* AI Widget Fixed Positioning (Non-blocking on mobile) */
+  #kp-ai-widget {
+    position: fixed;
+    bottom: 85px;
+    left: 15px;
+    z-index: 9999;
+    display: flex;
+    align-items: flex-end;
+    gap: 12px;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  }
 
+  /* Premium Avatar Button with Gold-Green Luxury Glow */
+  #ai-avatar-btn {
+    width: 68px;
+    height: 68px;
+    border-radius: 50%;
+    background: #065f46;
+    border: 3px solid #fbbf24; /* Luxury Gold Border */
+    box-shadow: 0 8px 25px rgba(6, 95, 70, 0.6), 0 0 18px rgba(251, 191, 36, 0.45);
+    cursor: pointer;
+    padding: 0;
+    position: relative;
+    overflow: hidden;
+    flex-shrink: 0;
+    transition: transform 0.25s ease, box-shadow 0.25s ease;
+  }
+
+  #ai-avatar-btn:hover {
+    transform: scale(1.06);
+  }
+
+  #ai-avatar-btn:active {
+    transform: scale(0.94);
+  }
+
+  #ai-avatar-btn img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: top center;
+    border-radius: 50%;
+  }
+
+  /* State 1: IDLE / Default Glow */
+  .ai-state-idle {
+    border-color: #fbbf24;
+    box-shadow: 0 6px 20px rgba(6, 95, 70, 0.5), 0 0 12px rgba(251, 191, 36, 0.4);
+  }
+
+  /* State 2: LISTENING Glowing Pulse Animation */
+  .ai-state-listening {
+    animation: luxury-listen-pulse 1.1s infinite;
+    border-color: #ef4444 !important;
+  }
+
+  @keyframes luxury-listen-pulse {
+    0% { box-shadow: 0 0 0 0 rgba(239, 68, 68, 0.8), 0 0 0 0 rgba(251, 191, 36, 0.6); }
+    70% { box-shadow: 0 0 0 18px rgba(239, 68, 68, 0), 0 0 0 28px rgba(251, 191, 36, 0); }
+    100% { box-shadow: 0 0 0 0 rgba(239, 68, 68, 0), 0 0 0 0 rgba(251, 191, 36, 0); }
+  }
+
+  /* State 3: SPEAKING Dynamic Glow */
+  .ai-state-speaking {
+    animation: luxury-speak-glow 1s infinite alternate;
+    border-color: #10b981 !important;
+  }
+
+  @keyframes luxury-speak-glow {
+    0% { box-shadow: 0 0 12px rgba(16, 185, 129, 0.7), 0 0 22px rgba(251, 191, 36, 0.5); }
+    100% { box-shadow: 0 0 24px rgba(16, 185, 129, 0.95), 0 0 35px rgba(251, 191, 36, 0.8); }
+  }
+
+  /* Responsive Luxury Chat Bubble with WhatsApp Style */
+  #ai-chat-bubble {
+    background: rgba(255, 255, 255, 0.98);
+    backdrop-filter: blur(14px);
+    color: #111827;
+    padding: 14px;
+    border-radius: 20px 20px 20px 6px;
+    box-shadow: 0 12px 35px rgba(0, 0, 0, 0.22);
+    width: 270px;
+    max-width: 75vw;
+    font-size: 13px;
+    line-height: 1.4;
+    border: 1.5px solid rgba(251, 191, 36, 0.6);
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    animation: slideUpBubble 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+  }
+
+  @keyframes slideUpBubble {
+    from { opacity: 0; transform: translateY(15px) scale(0.94); }
+    to { opacity: 1; transform: translateY(0) scale(1); }
+  }
+
+  /* Chat Header with Clear Button */
+  .ai-chat-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 1px solid #e5e7eb;
+    padding-bottom: 6px;
+    margin-bottom: 6px;
+    font-size: 11.5px;
+    font-weight: 600;
+    color: #065f46;
+  }
+
+  #ai-clear-btn {
+    background: none;
+    border: none;
+    color: #6b7280;
+    cursor: pointer;
+    font-size: 10.5px;
+    text-decoration: underline;
+  }
+
+  #ai-clear-btn:hover {
+    color: #ef4444;
+  }
+
+  #ai-chat-history {
+    max-height: 130px;
+    overflow-y: auto;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    padding-right: 4px;
+    margin-bottom: 4px;
+    scroll-behavior: smooth;
+  }
+
+  /* WhatsApp Style Message Bubbles */
+  .chat-msg {
+    padding: 7px 10px;
+    border-radius: 10px;
+    font-size: 12.5px;
+    max-width: 90%;
+    word-break: break-word;
+    box-shadow: 0 1px 2px rgba(0,0,0,0.1);
+  }
+
+  .msg-ai {
+    background: #f0fdf4;
+    color: #065f46;
+    align-self: flex-start;
+    border-left: 3px solid #10b981;
+    border-top-left-radius: 2px;
+  }
+
+  .msg-user {
+    background: #eff6ff;
+    color: #1e40af;
+    align-self: flex-end;
+    border-right: 3px solid #3b82f6;
+    border-top-right-radius: 2px;
+  }
+
+  /* Typing Indicator Animation */
+  .typing-indicator span {
+    height: 6px;
+    width: 6px;
+    float: left;
+    margin: 0 2px;
+    background-color: #10b981;
+    border-radius: 50%;
+    display: inline-block;
+    animation: typing 1s infinite ease-in-out;
+  }
+
+  .typing-indicator span:nth-of-type(2) { animation-delay: 0.2s; }
+  .typing-indicator span:nth-of-type(3) { animation-delay: 0.4s; }
+
+  @keyframes typing {
+    0% { transform: translateY(0); }
+    50% { transform: translateY(-4px); }
+    100% { transform: translateY(0); }
+  }
+
+  /* Fully Working Close Button (✕) */
+  #ai-close-btn {
+    position: absolute;
+    top: -8px;
+    right: -8px;
+    background: #ef4444;
+    color: white;
+    border: none;
+    border-radius: 50%;
+    width: 22px;
+    height: 22px;
+    font-size: 11px;
+    font-weight: bold;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 2px 6px rgba(0,0,0,0.3);
+    z-index: 10;
+  }
+
+  #ai-close-btn:hover {
+    background: #dc2626;
+    transform: scale(1.1);
+  }
+
+  /* Glowing Microphone Badge on Avatar */
+  .ai-mic-badge {
+    position: absolute;
+    bottom: -2px;
+    right: -2px;
+    background: #fbbf24;
+    color: #065f46;
+    width: 22px;
+    height: 22px;
+    border-radius: 50%;
+    font-size: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.35);
+    border: 2px solid #ffffff;
+    z-index: 2;
+  }
+
+  /* Product Rendering Grid & Card Styles */
+  #product-container, .product-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+    gap: 15px;
+    padding: 15px;
+  }
+
+  .kp-product-card {
+    background: #ffffff;
+    border-radius: 12px;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    border: 1px solid #e5e7eb;
+    transition: transform 0.2s ease;
+  }
+
+  .kp-product-card:hover {
+    transform: translateY(-3px);
+  }
+
+  .kp-product-card img {
+    width: 100%;
+    height: 130px;
+    object-fit: cover;
+  }
+
+  .kp-product-info {
+    padding: 10px;
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+  }
+
+  .kp-product-name {
+    font-size: 14px;
+    font-weight: 600;
+    color: #111827;
+    margin: 0;
+  }
+
+  .kp-product-price {
+    font-size: 13px;
+    font-weight: 700;
+    color: #059669;
+    margin: 0;
+  }
+</style>
+
+<!-- AI Assistant Widget -->
+<div id="kp-ai-widget">
+  <!-- Avatar Button to Toggle Chat -->
+  <button id="ai-avatar-btn" class="ai-state-idle" title="பூ ஆர்டர் செய்யப் பேசுங்கள்">
+    <img src="Images/vh.png" alt="KP Flower Shop AI Assistant">
+    <span class="ai-mic-badge"><i class="fa-solid fa-microphone"></i></span>
+  </button>
+
+  <!-- Luxury Chat Bubble -->
+  <div id="ai-chat-bubble" style="display: none;">
+    <button id="ai-close-btn" title="Close Chat">✕</button>
+    <div class="ai-chat-header">
+      <span>🌸 KP Flower Shop AI</span>
+      <button id="ai-clear-btn">Clear Chat</button>
+    </div>
+    <div id="ai-chat-history">
+      <div class="chat-msg msg-ai">வணக்கம்! உத்தமபாளையம் KP Flower Shop-க்கு உங்களை வரவேற்கிறோம். மலர்கள் வாங்க என்னைத் தொட்டுப் பேசுங்கள்! 🌸✨</div>
+    </div>
+  </div>
+</div>
+
+<!-- Product Display Container (Rendered via Firebase) -->
+<div id="product-container"></div>
+
+<script type="module">
+  import { getFirestore, collection, getDocs } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-firestore.js";
+  import { getApp } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-app.js";
+
+  const avatarBtn = document.getElementById('ai-avatar-btn');
+  const chatBubble = document.getElementById('ai-chat-bubble');
+  const chatHistory = document.getElementById('ai-chat-history');
+  const closeBtn = document.getElementById('ai-close-btn');
+  const clearBtn = document.getElementById('ai-clear-btn');
+  const productContainer = document.getElementById('product-container');
+
+  let hasGreeted = false;
+  let isProcessing = false;
+  let activeRecognition = null;
+  let cachedProducts = [];
+  let lastFetchTime = 0;
+  const CACHE_DURATION = 5 * 60 * 1000; // 5 Minutes Cache
+
+  const welcomeMessage = "வணக்கம்! உத்தமபாளையம் கே.பி ஃபிளவர் ஷாப்பிற்கு வரவேற்கிறோம். இன்று என்ன பூ அல்லது மாலை வேண்டும்? என்னைத் தொட்டுப் பேசுங்கள்.";
+
+  // 1. Fetch & Render Products from Firebase directly onto the website
+  async function loadAndRenderProducts() {
+    if (!productContainer) return;
+    try {
+      const db = getFirestore(getApp());
+      const snap = await getDocs(collection(db, 'products'));
+      let html = '';
+      cachedProducts = [];
+      
+      snap.forEach(doc => {
+        const p = doc.data();
+        const name = p.name || p.title || 'Fresh Flower';
+        const price = p.price || p.rate || '0';
+        const img = p.image || p.imgUrl || p.imageUrl || 'Images/vh.png';
+        const stock = p.stock !== undefined ? p.stock : 'Available';
+
+        cachedProducts.push({ name, price, stock, category: p.category || 'General' });
+
+        html += `
+          <div class="kp-product-card">
+            <img src="${img}" alt="${name}" onerror="this.src='Images/vh.png'">
+            <div class="kp-product-info">
+              <h3 class="kp-product-name">${name}</h3>
+              <p class="kp-product-price">₹${price}</p>
+            </div>
+          </div>
+        `;
+      });
+
+      if (html === '') {
+        html = '<p style="text-align:center; width:100%; color:#6b7280; padding:20px;">தற்போது தயாரிப்புகள் எதுவும் கிடைக்கவில்லை.</p>';
+      }
+      productContainer.innerHTML = html;
+    } catch (e) {
+      console.error("Firebase product rendering error:", e);
+    }
+  }
+
+  // Load products on page load
+  window.addEventListener('DOMContentLoaded', () => {
+    loadAndRenderProducts();
+  });
+
+  // Toggle Chat Bubble when Avatar is clicked (Does not auto-reopen if closed manually)
+  avatarBtn.addEventListener('click', (e) => {
+    e.stopPropagation();
+    if (chatBubble.style.display === 'none' || chatBubble.style.display === '') {
+      chatBubble.style.display = 'flex';
+      if (!hasGreeted) {
+        triggerWelcome();
+      }
+    } else {
+      startVoiceRecognition();
+    }
+  });
+
+  // 2. Fully Working Close Button: Stops Mic, Speech, Typing indicators and prevents auto-reopen
+  closeBtn.addEventListener('click', (e) => {
+    e.stopPropagation();
+    chatBubble.style.display = 'none';
+    hasGreeted = true; // Prevents welcome message from triggering automatically again
+    
+    // Stop active speech synthesis
+    if ('speechSynthesis' in window && window.speechSynthesis) {
+      window.speechSynthesis.cancel();
+    }
+
+    // Stop active speech recognition instance
+    if (activeRecognition) {
+      try {
+        activeRecognition.stop();
+      } catch (err) {
+        console.error("Error stopping recognition:", err);
+      }
+      activeRecognition = null;
+    }
+
+    // Remove any active typing indicators
+    const typingEls = document.querySelectorAll('[id^="typing-"]');
+    typingEls.forEach(el => el.remove());
+
+    setAIState('idle');
+    isProcessing = false;
+  });
+
+  // Clear Conversation History
+  clearBtn.addEventListener('click', (e) => {
+    e.stopPropagation();
+    chatHistory.innerHTML = '<div class="chat-msg msg-ai">சாட் அழிக்கப்பட்டது. புதிய ஆர்டரைப் பற்றி பேசுங்கள்! 🌸</div>';
+  });
+
+  function appendMessage(sender, text, isHtml = false) {
+    const msgDiv = document.createElement('div');
+    msgDiv.className = `chat-msg ${sender === 'ai' ? 'msg-ai' : 'msg-user'}`;
+    if (isHtml) {
+      msgDiv.innerHTML = text;
+    } else {
+      msgDiv.innerText = text;
+    }
+    chatHistory.appendChild(msgDiv);
+    chatHistory.scrollTop = chatHistory.scrollHeight;
+    chatBubble.style.display = 'flex';
+  }
+
+  function setAIState(state) {
+    avatarBtn.classList.remove('ai-state-idle', 'ai-state-listening', 'ai-state-speaking');
+    if (state === 'idle') avatarBtn.classList.add('ai-state-idle');
+    if (state === 'listening') avatarBtn.classList.add('ai-state-listening');
+    if (state === 'speaking') avatarBtn.classList.add('ai-state-speaking');
+  }
+
+  function triggerWelcome() {
+    if (hasGreeted) return;
+    hasGreeted = true;
+    appendMessage('ai', welcomeMessage);
+    speakTamilWithLipSync(welcomeMessage);
+  }
+
+  window.addEventListener('load', () => {
+    setTimeout(() => {
+      if (!hasGreeted && chatBubble.style.display === 'flex') {
+        triggerWelcome();
+      }
+    }, 1500);
+  });
+
+  const SpeechRecognition = window.SpeechRecognition || window.webkitSpeechRecognition;
+
+  function startVoiceRecognition() {
+    if (!SpeechRecognition) {
+      appendMessage('ai', "மன்னிக்கவும், உங்கள் பிரவுசர் குரல் தேடலை ஆதரிக்கவில்லை. Google Chrome பயன்படுத்தவும்.");
+      return;
+    }
+
+    if (isProcessing) return;
+
+    if ('speechSynthesis' in window && window.speechSynthesis) {
+      window.speechSynthesis.cancel();
+    }
+    setAIState('listening');
+
+    const recognition = new SpeechRecognition();
+    activeRecognition = recognition;
+    recognition.lang = 'ta-IN';
+    recognition.interimResults = false;
+    recognition.maxAlternatives = 1;
+
+    try {
+      appendMessage('ai', "🎤 கேட்கிறேன்... பேசுங்கள்...");
+      recognition.start();
+    } catch (err) {
+      try {
+        recognition.stop();
+        setTimeout(() => recognition.start(), 200);
+      } catch (e) {
+        console.error("Mic start error:", e);
+        setAIState('idle');
+        appendMessage('ai', "மைக் பர்மிஷன் (Microphone Allow) வழங்கப்பட்டுள்ளதா எனச் சரிபார்க்கவும்.");
+      }
+    }
+
+    recognition.onresult = async (event) => {
+      const transcript = event.results[0][0].transcript;
+      appendMessage('user', transcript);
+      setAIState('idle');
+      isProcessing = true;
+
+      // Show Typing Indicator
+      const typingId = 'typing-' + Date.now();
+      const typingDiv = document.createElement('div');
+      typingDiv.id = typingId;
+      typingDiv.className = 'chat-msg msg-ai';
+      typingDiv.innerHTML = '<div class="typing-indicator"><span></span><span></span><span></span></div>';
+      chatHistory.appendChild(typingDiv);
+      chatHistory.scrollTop = chatHistory.scrollHeight;
+
+      let liveProducts = cachedProducts;
+      if (liveProducts.length === 0) {
+        try {
+          const db = getFirestore(getApp());
+          const snap = await getDocs(collection(db, 'products'));
+          snap.forEach(doc => {
+            const p = doc.data();
+            liveProducts.push({
+              name: p.name || p.title || 'Flower',
+              price: p.price || p.rate || '0',
+              stock: p.stock !== undefined ? p.stock : 'Available',
+              category: p.category || 'General'
+            });
+          });
+          cachedProducts = liveProducts;
+        } catch (e) {
+          console.error("Firebase fetch error:", e);
+        }
+      }
+
+      try {
+        const res = await fetch('/.netlify/functions/ask-ai', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ userText: transcript, liveProducts })
+        });
+
+        if (!res.ok) throw new Error("Server communication error");
+
+        const data = await res.json();
+        
+        // Remove Typing Indicator
+        const tElement = document.getElementById(typingId);
+        if (tElement) tElement.remove();
+
+        appendMessage('ai', data.reply);
+        speakTamilWithLipSync(data.reply);
+      } catch (err) {
+        console.error("AI Fetch error:", err);
+        const tElement = document.getElementById(typingId);
+        if (tElement) tElement.remove();
+
+        const errMsg = "மன்னிக்கவும், சற்று நேரம் கழித்து மீண்டும் முயற்சிக்கவும்.";
+        appendMessage('ai', errMsg);
+        speakTamilWithLipSync(errMsg);
+      } finally {
+        isProcessing = false;
+        activeRecognition = null;
+      }
+    };
+
+    recognition.onerror = (event) => {
+      setAIState('idle');
+      isProcessing = false;
+      activeRecognition = null;
+      if (event.error === 'not-allowed') {
+        appendMessage('ai', "பிரவுசர் செட்டிங்ஸில் மைக் அனுமதி (Microphone Allow) வழங்கவும்.");
+      } else {
+        appendMessage('ai', "குரல் தெளிவாகக் கேட்கவில்லை. மீண்டும் மைக் பட்டனைத் தொட்டுப் பேசவும்.");
+      }
+    };
+
+    recognition.onend = () => {
+      if (!isProcessing) {
+        setAIState('idle');
+      }
+      activeRecognition = null;
+    };
+  }
+
+  function speakTamilWithLipSync(text) {
+    if (!('speechSynthesis' in window) || !window.speechSynthesis) return;
+
+    window.speechSynthesis.cancel();
+    const utterance = new SpeechSynthesisUtterance(text);
+    utterance.lang = 'ta-IN';
+    utterance.rate = 0.98;
+    utterance.pitch = 1.1;
+
+    const voices = window.speechSynthesis.getVoices();
+    const tamilVoice = voices.find(v => v.lang.includes('ta') && v.name.toLowerCase().includes('female')) 
+                    || voices.find(v => v.lang.includes('ta'));
+    if (tamilVoice) {
+      utterance.voice = tamilVoice;
+    }
+
+    utterance.onstart = () => {
+      setAIState('speaking');
+    };
+
+    utterance.onend = () => {
+      setAIState('idle');
+    };
+
+    utterance.onerror = () => {
+      setAIState('idle');
+    };
+
+    window.speechSynthesis.speak(utterance);
+  }
+
+  if ('speechSynthesis' in window && window.speechSynthesis) {
+    window.speechSynthesis.onvoiceschanged = () => {
+      window.speechSynthesis.getVoices();
+    };
+  }
+</script>
+
+    
 </body>
 </html>
 
